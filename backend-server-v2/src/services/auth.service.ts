@@ -1,5 +1,3 @@
-import jwt, { type SignOptions } from "jsonwebtoken";
-import { env } from "../config/env";
 import { AppError } from "../utils/app-error";
 import {
   hashPassword,
@@ -13,19 +11,12 @@ import type {
   ProfileUpdateInput,
   RegisterInput,
 } from "../validators/auth.validator";
+import { createAccessToken } from "./access-token.service";
+import { assertEmailDeliveryConfigured } from "./email.service";
+import { sendEmailVerificationCode } from "./email-verification.service";
 
 const isDuplicateKeyError = (error: unknown): boolean =>
-  typeof error === "object" &&
-  error !== null &&
-  "code" in error &&
-  error.code === 11000;
-
-const createAccessToken = (user: UserDocument): string =>
-  jwt.sign(
-    { sub: user._id.toString(), role: user.role },
-    env.jwtSecret,
-    { expiresIn: env.jwtExpiresIn } as SignOptions,
-  );
+  typeof error === "object" && error !== null && "code" in error && error.code === 11000;
 
 const publicUser = (user: UserDocument) => {
   const data = user.toJSON() as unknown as Record<string, unknown>;
@@ -34,6 +25,7 @@ const publicUser = (user: UserDocument) => {
 };
 
 export const registerUser = async (input: RegisterInput) => {
+  assertEmailDeliveryConfigured();
   const existingUser = await User.findOne({
     $or: [{ email: input.email }, { userId: input.userId }],
   }).lean();
@@ -48,6 +40,7 @@ export const registerUser = async (input: RegisterInput) => {
     fullName: input.fullName,
     email: input.email,
     passwordHash,
+    emailVerified: false,
     role: "user",
   };
 
@@ -73,10 +66,14 @@ export const registerUser = async (input: RegisterInput) => {
     throw error;
   }
 
-  return {
-    accessToken: createAccessToken(user),
-    user: publicUser(user),
-  };
+  try {
+    await sendEmailVerificationCode(user);
+  } catch (error) {
+    await User.deleteOne({ _id: user._id });
+    throw error;
+  }
+
+  return { verificationRequired: true as const, email: user.email };
 };
 
 export const loginUser = async (input: LoginInput) => {
@@ -90,10 +87,16 @@ export const loginUser = async (input: LoginInput) => {
   if (!user) {
     throw new AppError(401, "Invalid email/User ID or password", "INVALID_CREDENTIALS");
   }
-
   const passwordMatches = await verifyPassword(input.password, user.passwordHash);
   if (!passwordMatches) {
     throw new AppError(401, "Invalid email/User ID or password", "INVALID_CREDENTIALS");
+  }
+  if (!user.emailVerified) {
+    throw new AppError(
+      403,
+      "Verify your email address before signing in. Request a new verification code if needed.",
+      "EMAIL_NOT_VERIFIED",
+    );
   }
 
   return {

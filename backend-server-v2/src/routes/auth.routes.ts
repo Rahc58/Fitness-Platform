@@ -1,5 +1,12 @@
 import { Router } from "express";
-import { login, me, register, updateMe } from "../controllers/auth.controller";
+import {
+  login,
+  me,
+  register,
+  resendEmailVerification,
+  updateMe,
+  verifyEmail,
+} from "../controllers/auth.controller";
 import { authenticate } from "../middlewares/auth.middleware";
 import { validateBody } from "../middlewares/validate.middleware";
 import {
@@ -18,11 +25,39 @@ import {
   requestResetSchema,
   verifyResetCodeSchema,
 } from "../validators/password-reset.validator";
+import {
+  requestEmailVerificationSchema,
+  verifyEmailSchema,
+} from "../validators/email-verification.validator";
 
 export const authRoutes = Router();
 
 authRoutes.post("/register", validateBody(registerSchema), register);
 authRoutes.post("/login", validateBody(loginSchema), login);
+const emailVerificationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+});
+const verifyEmailLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+});
+authRoutes.post(
+  "/email-verification/request",
+  emailVerificationLimiter,
+  validateBody(requestEmailVerificationSchema),
+  resendEmailVerification,
+);
+authRoutes.post(
+  "/email-verification/verify",
+  verifyEmailLimiter,
+  validateBody(verifyEmailSchema),
+  verifyEmail,
+);
 authRoutes.get("/me", authenticate, me);
 authRoutes.patch("/me", authenticate, validateBody(profileUpdateSchema), updateMe);
 

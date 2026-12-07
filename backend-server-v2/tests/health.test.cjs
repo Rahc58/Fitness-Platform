@@ -2,6 +2,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createApp } = require("../dist/app.js");
 const { syncStepsSchema } = require("../dist/validators/health.validator.js");
+const {
+  requestEmailVerificationSchema,
+  verifyEmailSchema,
+} = require("../dist/validators/email-verification.validator.js");
 
 test("GET /api/v1/health returns success", async () => {
   const server = createApp().listen(0);
@@ -40,6 +44,21 @@ test("step sync accepts local-day ranges and rejects duplicate or oversized inpu
         date: `2026-12-${String(index + 1).padStart(2, "0")}`,
       })),
     }).success,
+    false,
+  );
+});
+
+test("email verification validates normalized addresses and six-digit codes", () => {
+  assert.equal(
+    requestEmailVerificationSchema.safeParse({ email: "ATHLETE@example.com" }).data.email,
+    "athlete@example.com",
+  );
+  assert.equal(
+    verifyEmailSchema.safeParse({ email: "athlete@example.com", code: "123456" }).success,
+    true,
+  );
+  assert.equal(
+    verifyEmailSchema.safeParse({ email: "athlete@example.com", code: "12345x" }).success,
     false,
   );
 });

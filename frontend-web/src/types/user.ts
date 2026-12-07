@@ -3,6 +3,7 @@ export interface UserProfile {
   userId: string;
   fullName: string;
   email: string;
+  emailVerified?: boolean;
   dob: string;
   gender: string;
   fitnessGoal: string;
@@ -26,6 +27,7 @@ export interface BackendUser {
   userId: string;
   fullName: string;
   email: string;
+  emailVerified?: boolean;
   dob?: string;
   gender?: string;
   fitnessGoal?: string;

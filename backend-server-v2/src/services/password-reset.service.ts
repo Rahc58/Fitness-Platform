@@ -8,6 +8,7 @@ import { env } from "../config/env";
 import { User, hashPassword } from "../models/user.model";
 import { PasswordResetChallenge } from "../models/password-reset.model";
 import { AppError } from "../utils/app-error";
+import { assertEmailDeliveryConfigured, sendEmail } from "./email.service";
 import type {
   ConfirmResetInput,
   RequestResetInput,
@@ -36,49 +37,18 @@ const matchesDigest = (provided: string, stored: string): boolean => {
 };
 
 const sendResetEmail = async (email: string, code: string): Promise<void> => {
-  if (!env.resendApiKey || !env.resetEmailFrom) {
-    throw new AppError(
-      503,
-      "Password reset email is not configured",
-      "RESET_EMAIL_NOT_CONFIGURED",
-    );
-  }
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.resendApiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: env.resetEmailFrom,
-      to: [email],
-      subject: "Your password reset code",
-      text: `Your password reset code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
-      html: `<p>Your password reset code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. If you did not request this, ignore this email.</p>`,
-    }),
+  await sendEmail({
+    to: email,
+    subject: "Your password reset code",
+    text: `Your password reset code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
+    html: `<p>Your password reset code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. If you did not request this, ignore this email.</p>`,
   });
-
-  if (!response.ok) {
-    console.error("[password-reset] Email provider returned HTTP", response.status);
-    throw new AppError(
-      502,
-      "Unable to send the reset email right now",
-      "RESET_EMAIL_FAILED",
-    );
-  }
 };
 
 export const requestPasswordReset = async (
   input: RequestResetInput,
 ): Promise<void> => {
-  if (!env.resendApiKey || !env.resetEmailFrom) {
-    throw new AppError(
-      503,
-      "Password reset email is not configured",
-      "RESET_EMAIL_NOT_CONFIGURED",
-    );
-  }
+  assertEmailDeliveryConfigured();
 
   const user = await User.findOne({ email: input.email }).select("_id email");
 

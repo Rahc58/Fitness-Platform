@@ -1,7 +1,7 @@
 // src/lib/themeContext.tsx
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 export type ThemeMode = "dark" | "light" | "solarized" | "red";
 
@@ -11,31 +11,45 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "dark",
+  theme: "light",
   setTheme: () => {},
 });
 
+const THEME_STORAGE_KEY = "aura_fit_app_theme";
+const themeModes: ThemeMode[] = ["dark", "light", "solarized", "red"];
+
+const getStoredTheme = (): ThemeMode => {
+  if (typeof window === "undefined") return "light";
+  const saved = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null;
+  return saved && themeModes.includes(saved) ? saved : "light";
+};
+
+const getServerTheme = (): ThemeMode => "light";
+
+const subscribeToTheme = (onStoreChange: () => void): (() => void) => {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("aura-fit-theme-change", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("aura-fit-theme-change", onStoreChange);
+  };
+};
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getStoredTheme,
+    getServerTheme,
+  );
 
   useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("aura_fit_app_theme") as ThemeMode;
-    const initialTheme: ThemeMode =
-      saved && ["dark", "light", "solarized", "red"].includes(saved)
-        ? saved
-        : "dark";
-    setThemeState(initialTheme);
-    document.documentElement.setAttribute("data-theme", initialTheme);
-    document.body.className = `theme-${initialTheme}`;
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+    document.body.className = `theme-${theme}`;
+  }, [theme]);
 
   const setTheme = (newTheme: ThemeMode) => {
-    setThemeState(newTheme);
-    localStorage.setItem("aura_fit_app_theme", newTheme);
-    document.documentElement.setAttribute("data-theme", newTheme);
-    document.body.className = `theme-${newTheme}`;
+    window.localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+    window.dispatchEvent(new Event("aura-fit-theme-change"));
   };
 
   return (

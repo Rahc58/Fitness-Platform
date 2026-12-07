@@ -2,10 +2,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Dumbbell,
   Home,
   Flame,
   Bot,
@@ -33,12 +33,20 @@ export default function AppNavbar() {
   const [showThemeMenu, setShowThemeMenu] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const p = getStoredUserProfile();
-    setUserProfile({
-      userId: p.userId || "profile",
-      fullName: p.fullName || "User",
-    });
+    const updateUserProfile = () => {
+      const p = getStoredUserProfile();
+      setUserProfile({
+        userId: p.userId || "profile",
+        fullName: p.fullName || "User",
+      });
+    };
+    const mountTimeout = window.setTimeout(() => setMounted(true), 0);
+    updateUserProfile();
+    window.addEventListener("aura-fit-profile-change", updateUserProfile);
+    return () => {
+      window.clearTimeout(mountTimeout);
+      window.removeEventListener("aura-fit-profile-change", updateUserProfile);
+    };
   }, []);
 
   const themesList: { key: ThemeMode; label: string; dotColor: string }[] = [
@@ -54,9 +62,14 @@ export default function AppNavbar() {
         
         {/* Brand Logo */}
         <Link href="/home" className="flex items-center space-x-2 shrink-0">
-          <div className="p-1.5 sm:p-2 rounded-xl bg-[var(--accent)]/15 border border-[var(--accent)]/30 text-[var(--accent)] shadow-sm">
-            <Dumbbell className="w-4 h-4 sm:w-5 sm:h-5" />
-          </div>
+          <Image
+            src="/logo.png"
+            alt="AURA.FIT"
+            width={40}
+            height={40}
+            className="h-9 w-9 rounded-lg object-cover sm:h-10 sm:w-10"
+            priority
+          />
           <span className="font-extrabold text-base sm:text-lg tracking-wider text-[var(--text-primary)]">
             AURA<span className="text-[var(--accent)]">.FIT</span>
           </span>

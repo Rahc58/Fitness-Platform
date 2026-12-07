@@ -12,13 +12,17 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   viewportFit: "cover",
-  themeColor: "#020617",
+  themeColor: "#f8fafc",
 };
 
 export const metadata: Metadata = {
   title: "AURA.FIT — AI Fitness Tracker & 3D Virtual Coach",
   description:
     "Next-generation biometric workout tracker with real-time pose guidance.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -32,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="overflow-x-hidden">
+    <html lang="en" className="overflow-x-hidden" data-theme="light">
       <body className={`${inter.className} overflow-x-hidden`}>
         <ThemeProvider>
           {children}

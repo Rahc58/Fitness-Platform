@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,7 +17,6 @@ import {
   Globe,
   Eye,
   EyeOff,
-  Dumbbell,
 } from "lucide-react";
 import AuthTunnel3D from "@/components/3d/AuthTunnel3D";
 import { translations, type Language } from "@/lib/i18n";
@@ -97,6 +97,14 @@ export default function AuthPortalPage() {
         const profile = await loginUser(identifier.trim(), password);
         router.push(profile.missionPledgeAccepted ? "/home" : "/onboarding");
       } catch (error) {
+        if (
+          error instanceof ApiError &&
+          error.code === "EMAIL_NOT_VERIFIED" &&
+          loginMethod === "email"
+        ) {
+          router.push(`/auth/verify-email?email=${encodeURIComponent(identifier.trim())}`);
+          return;
+        }
         setRequestError(
           error instanceof ApiError
             ? error.message
@@ -133,7 +141,7 @@ export default function AuthPortalPage() {
     setIsSubmitting(true);
 
     try {
-      await registerUser({
+      const registration = await registerUser({
         userId,
         fullName,
         email,
@@ -144,7 +152,7 @@ export default function AuthPortalPage() {
         fitnessLevel,
       });
       setShowConfirmModal(false);
-      router.push("/onboarding");
+      router.push(`/auth/verify-email?email=${encodeURIComponent(registration.email)}`);
     } catch (error) {
       setRequestError(
         error instanceof ApiError
@@ -217,9 +225,12 @@ export default function AuthPortalPage() {
             <div className="mb-6 flex items-center justify-between border-b border-slate-800 pb-5">
               <div>
                 <h1 className="flex items-center gap-2 text-xl font-black text-white sm:text-2xl">
-                  <Dumbbell
-                    className="h-5 w-5"
-                    style={{ color: currentTheme.primary }}
+                  <Image
+                    src="/logo.png"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-lg object-cover"
                   />
                   {isLogin ? t.signIn : t.register}
                 </h1>

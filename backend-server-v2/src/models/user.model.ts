@@ -5,6 +5,7 @@ export interface IUser {
   userId: string;
   fullName: string;
   email: string;
+  emailVerified: boolean;
   passwordHash: string;
   dob?: string;
   gender?: "male" | "female" | "other" | "non_binary" | "prefer_not_to_say";
@@ -28,6 +29,7 @@ const userSchema = new Schema(
     userId: { type: String, required: true, unique: true, lowercase: true, trim: true },
     fullName: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    emailVerified: { type: Boolean, required: true, default: true },
     passwordHash: { type: String, required: true, select: false },
     dob: { type: String, trim: true },
     gender: {

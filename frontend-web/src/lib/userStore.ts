@@ -67,11 +67,13 @@ export function getStoredUserProfile(): UserProfile {
 export function saveStoredUserProfile(profile: UserProfile): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  window.dispatchEvent(new Event("aura-fit-profile-change"));
 }
 
 export function clearStoredUserProfile(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(STORAGE_KEY);
+  window.dispatchEvent(new Event("aura-fit-profile-change"));
 }
 
 export function getStoredWorkoutHistory(): WorkoutHistoryItem[] {

@@ -8,6 +8,11 @@ interface AuthResult {
   user: BackendUser;
 }
 
+interface RegistrationResult {
+  verificationRequired: true;
+  email: string;
+}
+
 interface UserResult {
   user: BackendUser;
 }
@@ -128,6 +133,7 @@ export const toUserProfile = (user: BackendUser): UserProfile => ({
   streakDays: user.streakDays ?? 0,
   totalCaloriesBurned: user.totalCaloriesBurned ?? 0,
   completedWorkouts: user.completedWorkouts ?? 0,
+  ...(user.emailVerified === undefined ? {} : { emailVerified: user.emailVerified }),
   ...(user.createdAt === undefined ? {} : { createdAt: user.createdAt }),
   ...(user.avatarUrl === undefined ? {} : { avatarUrl: user.avatarUrl }),
   ...(user.role === undefined ? {} : { role: user.role }),
@@ -140,10 +146,30 @@ const saveSession = (accessToken: string, user: BackendUser): UserProfile => {
   return profile;
 };
 
-export const register = async (input: RegisterPayload): Promise<UserProfile> => {
-  const result = await apiRequest<AuthResult>("/auth/register", {
+export const register = async (
+  input: RegisterPayload,
+): Promise<{ email: string }> => {
+  const result = await apiRequest<RegistrationResult>("/auth/register", {
     method: "POST",
     body: JSON.stringify(input),
+  });
+  return { email: result.email };
+};
+
+export const requestEmailVerification = async (email: string): Promise<void> => {
+  await apiRequest<{ accepted: boolean }>("/auth/email-verification/request", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+};
+
+export const verifyAccountEmail = async (
+  email: string,
+  code: string,
+): Promise<UserProfile> => {
+  const result = await apiRequest<AuthResult>("/auth/email-verification/verify", {
+    method: "POST",
+    body: JSON.stringify({ email, code }),
   });
   return saveSession(result.accessToken, result.user);
 };

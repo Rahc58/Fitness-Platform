@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   confirmPasswordReset,
@@ -108,14 +109,21 @@ export default function PasswordResetPage() {
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500";
+    "w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 p-4 text-slate-100">
-      <section className="w-full max-w-md space-y-6 rounded-3xl border border-slate-800 bg-slate-950/90 p-6 shadow-2xl sm:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-main)] p-4 text-[var(--text-primary)]">
+      <section className="w-full max-w-md space-y-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-2xl sm:p-8">
         <header>
-          <h1 className="text-2xl font-black text-white">Reset password</h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <Image
+            src="/logo.png"
+            alt="AURA.FIT"
+            width={56}
+            height={56}
+            className="mb-4 h-14 w-14 rounded-xl object-cover"
+          />
+          <h1 className="text-2xl font-black">Reset password</h1>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
             {stage === "email" &&
               "Enter the email address registered to your account."}
             {stage === "code" &&
@@ -129,7 +137,7 @@ export default function PasswordResetPage() {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300"
+            className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700"
           >
             {error}
           </p>
@@ -138,7 +146,7 @@ export default function PasswordResetPage() {
         {notice && (
           <p
             role="status"
-            className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm text-cyan-200"
+            className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm text-cyan-800"
           >
             {notice}
           </p>
@@ -146,7 +154,7 @@ export default function PasswordResetPage() {
 
         {stage === "email" && (
           <form onSubmit={handleRequestCode} className="space-y-4">
-            <label className="block space-y-2 text-sm text-slate-300">
+            <label className="block space-y-2 text-sm text-[var(--text-muted)]">
               Registered email
               <input
                 className={fieldClass}
@@ -161,7 +169,7 @@ export default function PasswordResetPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-cyan-500 py-3 font-bold text-slate-950 disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--accent)] py-3 font-bold text-white disabled:opacity-60"
             >
               {isSubmitting ? "Sending..." : "Send reset code"}
             </button>
@@ -170,7 +178,7 @@ export default function PasswordResetPage() {
 
         {stage === "code" && (
           <form onSubmit={handleVerifyCode} className="space-y-4">
-            <label className="block space-y-2 text-sm text-slate-300">
+            <label className="block space-y-2 text-sm text-[var(--text-muted)]">
               6-digit code
               <input
                 className={fieldClass}
@@ -189,7 +197,7 @@ export default function PasswordResetPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-cyan-500 py-3 font-bold text-slate-950 disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--accent)] py-3 font-bold text-white disabled:opacity-60"
             >
               {isSubmitting ? "Verifying..." : "Verify code"}
             </button>
@@ -201,7 +209,7 @@ export default function PasswordResetPage() {
                 setNotice("");
                 setError("");
               }}
-              className="w-full text-sm text-slate-400 hover:text-white"
+              className="w-full text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               Use a different email
             </button>
@@ -210,7 +218,7 @@ export default function PasswordResetPage() {
 
         {stage === "password" && (
           <form onSubmit={handleUpdatePassword} className="space-y-4">
-            <label className="block space-y-2 text-sm text-slate-300">
+            <label className="block space-y-2 text-sm text-[var(--text-muted)]">
               New password
               <input
                 className={fieldClass}
@@ -223,7 +231,7 @@ export default function PasswordResetPage() {
                 onChange={(event) => setPassword(event.target.value)}
               />
             </label>
-            <label className="block space-y-2 text-sm text-slate-300">
+            <label className="block space-y-2 text-sm text-[var(--text-muted)]">
               Confirm new password
               <input
                 className={fieldClass}
@@ -236,14 +244,14 @@ export default function PasswordResetPage() {
                 onChange={(event) => setConfirmPassword(event.target.value)}
               />
             </label>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--text-muted)]">
               Use at least 8 characters, including uppercase, lowercase, and a
               number.
             </p>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-cyan-500 py-3 font-bold text-slate-950 disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--accent)] py-3 font-bold text-white disabled:opacity-60"
             >
               {isSubmitting ? "Updating..." : "Update password"}
             </button>
@@ -253,7 +261,7 @@ export default function PasswordResetPage() {
         {stage === "done" && (
           <Link
             href="/auth"
-            className="block w-full rounded-xl bg-cyan-500 py-3 text-center font-bold text-slate-950"
+            className="block w-full rounded-xl bg-[var(--accent)] py-3 text-center font-bold text-white"
           >
             Return to sign in
           </Link>
@@ -262,7 +270,7 @@ export default function PasswordResetPage() {
         {stage !== "done" && (
           <Link
             href="/auth"
-            className="block text-center text-sm text-slate-400 hover:text-white"
+            className="block text-center text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             Cancel and return to sign in
           </Link>
