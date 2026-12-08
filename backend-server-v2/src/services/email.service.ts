@@ -2,10 +2,10 @@ import { env } from "../config/env";
 import { AppError } from "../utils/app-error";
 
 export const assertEmailDeliveryConfigured = (): void => {
-  if (!env.resendApiKey || !env.resetEmailFrom) {
+  if (!env.brevoApiKey || !env.resetEmailFrom) {
     throw new AppError(
       503,
-      "Email delivery is not configured. Set RESEND_API_KEY and RESET_EMAIL_FROM in backend-server-v2/.env, then restart the backend.",
+      "Email delivery is not configured. Set BREVO_API_KEY and RESET_EMAIL_FROM in backend-server-v2/.env, then restart the backend.",
       "EMAIL_NOT_CONFIGURED",
     );
   }
@@ -18,16 +18,29 @@ export const sendEmail = async (input: {
   html: string;
 }): Promise<void> => {
   assertEmailDeliveryConfigured();
+  const brevoApiKey = env.brevoApiKey;
+  const senderEmail = env.resetEmailFrom;
 
-  const response = await fetch("https://api.resend.com/emails", {
+  if (!brevoApiKey || !senderEmail) {
+    throw new AppError(
+      503,
+      "Email delivery is not configured.",
+      "EMAIL_NOT_CONFIGURED",
+    );
+  }
+
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.resendApiKey}`,
+      "api-key": brevoApiKey,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.resetEmailFrom,
-      to: [input.to],
+      sender: {
+        name: "AURA.FIT",
+        email: senderEmail,
+      },
+      to: [{ email: input.to }],
       subject: input.subject,
       text: input.text,
       html: input.html,
@@ -35,10 +48,15 @@ export const sendEmail = async (input: {
   });
 
   if (!response.ok) {
-    console.error("[email] Resend returned HTTP", response.status);
+    const errorData = await response.json().catch(() => null);
+    console.error(
+      "[email] Brevo returned HTTP",
+      response.status,
+      errorData?.message ?? "",
+    );
     throw new AppError(
       502,
-      "Unable to send email right now. Check your Resend API key and verified sender domain.",
+      "Unable to send email right now. Check your Brevo API key and verified sender address.",
       "EMAIL_DELIVERY_FAILED",
     );
   }

@@ -9,7 +9,7 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default("7d"),
   CLIENT_ORIGIN: z.string().default("http://localhost:3000"),
   API_PREFIX: z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).default("/api/v1"),
-  RESEND_API_KEY: z.string().trim().default(""),
+  BREVO_API_KEY: z.string().trim().default(""),
   RESET_EMAIL_FROM: z.string().trim().default(""),
   PASSWORD_RESET_SECRET: z.string().min(32),
   GEMINI_API_KEY: z.string().trim().default(""),
@@ -61,7 +61,7 @@ export const env = {
     .map((origin) => origin.trim())
     .filter(Boolean),
   apiPrefix: parsedEnv.API_PREFIX,
-  resendApiKey: parsedEnv.RESEND_API_KEY || undefined,
+  brevoApiKey: parsedEnv.BREVO_API_KEY || undefined,
   resetEmailFrom: parsedEnv.RESET_EMAIL_FROM || undefined,
   passwordResetSecret: parsedEnv.PASSWORD_RESET_SECRET,
   geminiApiKey: parsedEnv.GEMINI_API_KEY || undefined,
