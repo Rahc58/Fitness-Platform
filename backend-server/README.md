@@ -45,6 +45,10 @@ provider's environment settings as well; changing your local `.env` does not
 change the deployed API. Redeploy or restart that backend after updating them.
 If the backend folder was renamed, update the hosting service's root directory
 to `backend-server` before redeploying.
+Set `CLIENT_ORIGIN` to the comma-separated frontend origins allowed to call the
+API. If Google Fit is enabled in production, set `GOOGLE_FIT_REDIRECT_URI` to
+the backend's HTTPS callback URL and add that same URL to the Google OAuth
+client's authorized redirect URIs.
 
 Never commit `.env` or paste API keys into source code, screenshots, or chat.
 The repository's `.env.example` contains placeholders only.

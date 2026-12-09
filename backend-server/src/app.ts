@@ -13,12 +13,7 @@ export const createApp = () => {
   app.disable("x-powered-by");
   app.use(helmet());
   app.use(cors({
-    origin: [
-    "https://fitgenz.vercel.app",
-    "https://dsfit-plat-rahul-e569.vercel.app",
-    "http://localhost:3000",
-    "http://localhost:5173"
-  ],
+    origin: env.clientOrigins,
     credentials: true,
   }));
   app.use(express.json({ limit: "1mb" }));

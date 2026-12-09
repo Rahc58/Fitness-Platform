@@ -7,7 +7,12 @@ const envSchema = z.object({
   MONGODB_URI: z.string().min(1),
   JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().default("7d"),
-  CLIENT_ORIGIN: z.string().default("http://localhost:3000"),
+  CLIENT_ORIGIN: z
+    .string()
+    .default(
+      "https://fitgenz.vercel.app,https://dsfit-plat-rahul-e569.vercel.app,http://localhost:3000,http://localhost:5173",
+    )
+    .transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)),
   API_PREFIX: z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).default("/api/v1"),
   BREVO_API_KEY: z.string().trim().default(""),
   RESET_EMAIL_FROM: z.string().trim().default(""),
@@ -19,7 +24,7 @@ const envSchema = z.object({
   GOOGLE_FIT_REDIRECT_URI: z
     .string()
     .url()
-    .default("http://fitgenz.vercel.app/api/v1/health/google/callback"),
+    .default("http://localhost:5000/api/v1/health/google/callback"),
   GOOGLE_FIT_TOKEN_ENCRYPTION_KEY: z.string().trim().default(""),
 }).superRefine((config, context) => {
   const googleFitConfigured = Boolean(
@@ -57,9 +62,7 @@ export const env = {
   mongoUri: parsedEnv.MONGODB_URI,
   jwtSecret: parsedEnv.JWT_SECRET,
   jwtExpiresIn: parsedEnv.JWT_EXPIRES_IN,
-  clientOrigins: parsedEnv.CLIENT_ORIGIN.split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  clientOrigins: parsedEnv.CLIENT_ORIGIN,
   apiPrefix: parsedEnv.API_PREFIX,
   brevoApiKey: parsedEnv.BREVO_API_KEY || undefined,
   resetEmailFrom: parsedEnv.RESET_EMAIL_FROM || undefined,
