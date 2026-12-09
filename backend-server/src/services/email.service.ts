@@ -42,8 +42,8 @@ export const sendEmail = async (input: {
       },
       to: [{ email: input.to }],
       subject: input.subject,
-      text: input.text,
-      html: input.html,
+      textContent: input.text,
+      htmlContent: input.html,
     }),
   });
 
