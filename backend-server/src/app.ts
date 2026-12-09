@@ -14,9 +14,8 @@ export const createApp = () => {
   app.use(helmet());
   app.use(cors({
     origin: [
-    "https://dsfit-plat.vercel.app",
-    "https://dsfit-plat-hhau6ncvf-rahul-e569.vercel.app",
-    "https://dsfit-plat-kyxtu72nm-rahul-e569.vercel.app",
+    "https://fitgenz.vercel.app",
+    "https://dsfit-plat-rahul-e569.vercel.app",
     "http://localhost:3000",
     "http://localhost:5173"
   ],

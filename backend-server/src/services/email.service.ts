@@ -5,7 +5,7 @@ export const assertEmailDeliveryConfigured = (): void => {
   if (!env.brevoApiKey || !env.resetEmailFrom) {
     throw new AppError(
       503,
-      "Email delivery is not configured. Set BREVO_API_KEY and RESET_EMAIL_FROM in backend-server-v2/.env, then restart the backend.",
+      "Email delivery is not configured. Set BREVO_API_KEY and RESET_EMAIL_FROM in backend-server/.env, then restart the backend.",
       "EMAIL_NOT_CONFIGURED",
     );
   }

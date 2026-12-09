@@ -19,7 +19,7 @@ const envSchema = z.object({
   GOOGLE_FIT_REDIRECT_URI: z
     .string()
     .url()
-    .default("http://localhost:5000/api/v1/health/google/callback"),
+    .default("http://fitgenz.vercel.app/api/v1/health/google/callback"),
   GOOGLE_FIT_TOKEN_ENCRYPTION_KEY: z.string().trim().default(""),
 }).superRefine((config, context) => {
   const googleFitConfigured = Boolean(

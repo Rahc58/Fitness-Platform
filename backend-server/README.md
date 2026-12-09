@@ -1,6 +1,6 @@
-# Fitness App Backend v2
+# Fitness App Backend
 
-TypeScript, Express 5, MongoDB, and Mongoose backend rebuilt separately from `backend-server`.
+TypeScript, Express 5, MongoDB, and Mongoose backend.
 
 ## Requirements
 
@@ -43,6 +43,8 @@ Gmail addresses can receive mail sent through Resend.
 For the deployed web app, configure these variables in the backend hosting
 provider's environment settings as well; changing your local `.env` does not
 change the deployed API. Redeploy or restart that backend after updating them.
+If the backend folder was renamed, update the hosting service's root directory
+to `backend-server` before redeploying.
 
 Never commit `.env` or paste API keys into source code, screenshots, or chat.
 The repository's `.env.example` contains placeholders only.
