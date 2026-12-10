@@ -34,7 +34,7 @@ export default function FloatingAssistantButton() {
   return (
     <Link
       href="/ai-assistant"
-      aria-label="Open AURA.FIT AI Assistant"
+      aria-label="Open GNZFit-N AI Assistant"
       title="Open AI Assistant"
       className="floating-assistant-button fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-cyan-200/30 bg-cyan-500 text-slate-950 shadow-[0_8px_30px_rgba(6,182,212,0.35)] transition hover:scale-105 hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
     >

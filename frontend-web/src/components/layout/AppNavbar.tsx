@@ -64,14 +64,14 @@ export default function AppNavbar() {
         <Link href="/home" className="flex items-center space-x-2 shrink-0">
           <Image
             src="/logo.png"
-            alt="AURA.FIT"
+            alt="GNZFit-N"
             width={40}
             height={40}
             className="h-9 w-9 rounded-lg object-cover sm:h-10 sm:w-10"
             priority
           />
           <span className="font-extrabold text-base sm:text-lg tracking-wider text-[var(--text-primary)]">
-            AURA<span className="text-[var(--accent)]">.FIT</span>
+            GNZ<span className="text-[var(--accent)]">Fit-N</span>
           </span>
         </Link>
 

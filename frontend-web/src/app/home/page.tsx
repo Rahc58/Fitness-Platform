@@ -87,7 +87,7 @@ export default function AppHomePage() {
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)] flex items-center gap-2">
                 <Layers className="w-5 h-5 text-[var(--accent)]" />
-                How To Train With AURA.FIT
+                How To Train With GNZFit-N
               </h2>
               <p className="text-xs text-[var(--text-muted)] mt-1">
                 Step-by-step procedure to get laboratory-grade workout form from your web browser.
@@ -200,7 +200,7 @@ export default function AppHomePage() {
       </main>
 
       <footer className="border-t border-[var(--border-subtle)] py-6 text-center text-xs text-[var(--text-muted)]">
-        © 2026 AURA.FIT — Next-Gen AI Biometric Athletic Platform.
+        © 2026 GNZFit-N — Next-Gen AI Biometric Athletic Platform.
       </footer>
     </div>
   );

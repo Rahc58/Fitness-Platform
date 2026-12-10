@@ -729,7 +729,7 @@ export default function AuthPortalPage() {
       </AnimatePresence>
 
       <footer className="relative z-10 mx-auto w-full max-w-6xl pt-6 text-center text-xs text-slate-500">
-        © 2026 AURA.FIT — Biometric &amp; Form Guard Active
+        © 2026 GNZFit-N — Biometric &amp; Form Guard Active
       </footer>
     </main>
   );

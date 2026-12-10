@@ -37,7 +37,7 @@ export const sendEmail = async (input: {
     },
     body: JSON.stringify({
       sender: {
-        name: "AURA.FIT",
+        name: "GNZFit-N",
         email: senderEmail,
       },
       to: [{ email: input.to }],

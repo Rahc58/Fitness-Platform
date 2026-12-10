@@ -42,9 +42,9 @@ export const sendEmailVerificationCode = async (
   const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
   await sendEmail({
     to: user.email,
-    subject: "Verify your AURA.FIT email",
-    text: `Hi ${user.fullName}, your AURA.FIT verification code is ${code}. It expires in 10 minutes.`,
-    html: `<p>Hi ${user.fullName},</p><p>Your AURA.FIT verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. If you did not create an account, ignore this email.</p>`,
+    subject: "Verify your GNZFit-N email",
+    text: `Hi ${user.fullName}, your GNZFit-N verification code is ${code}. It expires in 10 minutes.`,
+    html: `<p>Hi ${user.fullName},</p><p>Your GNZFit-N verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. If you did not create an account, ignore this email.</p>`,
   });
 
   const startsNewWindow = !withinWindow;

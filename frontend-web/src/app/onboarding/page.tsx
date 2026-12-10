@@ -102,7 +102,7 @@ export default function OnboardingMissionSetup() {
                       Configure Your Daily Workout Commitment
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                      Choose your daily workout time window. AURA.FIT binds this goal permanently to your daily missions.
+                      Choose your daily workout time window. GNZFit-N binds this goal permanently to your daily missions.
                     </p>
                   </div>
 
@@ -269,7 +269,7 @@ export default function OnboardingMissionSetup() {
                       <Award className="w-6 h-6" />
                     </div>
                     <h2 className="text-xl sm:text-2xl font-black text-white">
-                      Accept The AURA.FIT Mission Pledge
+                      Accept The GNZFit-N Mission Pledge
                     </h2>
                     <p className="text-xs text-slate-400 max-w-md mx-auto">
                       Review your custom athletic regimen. Once accepted, your AI Trainer assigns your daily routine and monitors adherence.

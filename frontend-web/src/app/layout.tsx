@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "AURA.FIT — AI Fitness Tracker & 3D Virtual Coach",
+  title: "GNZFit-N — AI Fitness Tracker & 3D Virtual Coach",
   description:
     "Next-generation biometric workout tracker with real-time pose guidance.",
   icons: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "AURA.FIT",
+    title: "GNZFit-N",
   },
 };
 

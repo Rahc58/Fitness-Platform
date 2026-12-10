@@ -21,7 +21,7 @@ export default function AiAssistantPage() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I’m your AURA.FIT assistant. I can help with workout routines, exercise technique, recovery, and general nutrition questions. What would you like help with?",
+      text: "Hi! I’m your GNZFit-N assistant. I can help with workout routines, exercise technique, recovery, and general nutrition questions. What would you like help with?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -80,7 +80,7 @@ export default function AiAssistantPage() {
         <header className="mb-4">
           <h1 className="flex items-center gap-2 text-xl font-black text-white sm:text-2xl">
             <Bot className="h-6 w-6 text-cyan-400" />
-            AURA.FIT AI Assistant
+            GNZFit-N AI Assistant
           </h1>
           <p className="mt-1 text-xs text-slate-400">
             Ask about training, exercise technique, recovery, or general nutrition.
@@ -157,7 +157,7 @@ export default function AiAssistantPage() {
 
           <form onSubmit={handleSend} className="mt-4 flex gap-2">
             <label className="sr-only" htmlFor="assistant-message">
-              Ask the AURA.FIT assistant
+              Ask the GNZFit-N assistant
             </label>
             <textarea
               id="assistant-message"
@@ -167,7 +167,7 @@ export default function AiAssistantPage() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               disabled={isTyping}
-              className="min-w-0 flex-1 resize-y rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition-colors focus:border-cyan-400 disabled:opacity-60"
+              className="min-w-0 flex-1 resize-y rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none transition-colors focus:border-cyan-400 disabled:opacity-60"
             />
             <button
               type="submit"

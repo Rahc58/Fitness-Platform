@@ -54,10 +54,10 @@ export default function WelcomePortal() {
             style={{ borderColor: theme.accentColor }} 
             className="rounded-xl border bg-white/80 p-1.5 shadow-lg backdrop-blur-md"
           >
-            <Image src="/logo.png" alt="AURA.FIT" width={48} height={48} className="h-10 w-10 rounded-lg object-cover" priority />
+            <Image src="/logo.png" alt="GNZFit-N" width={48} height={48} className="h-10 w-10 rounded-lg object-cover" priority />
           </div>
           <span className="font-extrabold text-lg tracking-wider text-slate-900">
-            AURA<span style={{ color: theme.accentColor }}>.FIT</span>
+            GNZ<span style={{ color: theme.accentColor }}>Fit-N</span>
           </span>
         </div>
 
@@ -97,7 +97,7 @@ export default function WelcomePortal() {
                 style={{ color: theme.accentColor }} 
                 className="drop-shadow-[0_0_25px_rgba(15,23,42,0.12)]"
               >
-                Welcome to AURA.FIT
+                Welcome to GNZFit-N
               </span>
             </h1>
 
@@ -182,7 +182,7 @@ export default function WelcomePortal() {
 
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200">
-        © 2026 AURA.FIT — Next-Gen AI Workout Tracker.
+        © 2026 GNZFit-N — Next-Gen AI Workout Tracker.
       </footer>
     </main>
   );

@@ -123,15 +123,15 @@ export default function WorkoutSessionsPage() {
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-[var(--bg-main)] text-[var(--text-primary)] flex flex-col">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="workout-theme-glow absolute -top-48 left-1/3 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[110px]" />
-        <div className="workout-theme-glow absolute top-[38rem] -right-40 h-[28rem] w-[28rem] rounded-full bg-indigo-500/[0.07] blur-[100px]" />
+        <div className="absolute -top-48 left-1/3 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[110px]" />
+        <div className="absolute top-[38rem] -right-40 h-[28rem] w-[28rem] rounded-full bg-indigo-500/[0.07] blur-[100px]" />
       </div>
       <AppNavbar />
 
       <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-7 lg:px-10 py-5 sm:py-7 space-y-5 sm:space-y-6">
         {/* Header */}
         <section className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(120deg,rgba(15,23,42,0.96),rgba(8,47,73,0.96)_55%,rgba(15,23,42,0.96))] p-4 shadow-[0_24px_80px_rgba(2,8,23,0.28)] sm:rounded-[2rem] sm:p-6 lg:p-7">
-          <div aria-hidden="true" className="workout-theme-glow pointer-events-none absolute -right-10 -top-24 h-72 w-72 rounded-full border border-cyan-300/10 bg-cyan-300/[0.04] blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-24 h-72 w-72 rounded-full border border-cyan-300/10 bg-cyan-300/[0.04] blur-2xl" />
           <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.08] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200">
@@ -338,7 +338,7 @@ export default function WorkoutSessionsPage() {
               />
 
               <div className="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-[linear-gradient(135deg,rgba(8,47,73,0.55),rgba(15,23,42,0.72))] p-5">
-                <div aria-hidden="true" className="workout-theme-glow absolute -right-6 -top-10 h-28 w-28 rounded-full bg-cyan-300/[0.08] blur-2xl" />
+                <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-cyan-300/[0.08] blur-2xl" />
                 <div className="relative flex items-end justify-between gap-4">
                   <div>
                     <p className="text-4xl font-black tracking-tight text-white sm:text-5xl">{reps}</p>

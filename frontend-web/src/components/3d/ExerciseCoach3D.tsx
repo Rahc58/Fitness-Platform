@@ -598,7 +598,7 @@ export default function ExerciseCoach3D({
         <span className="truncate text-[9px] font-bold uppercase tracking-[0.13em] text-cyan-100 sm:text-[10px] sm:tracking-[0.16em]">
           {stage === "commute" ? (
             <>
-              <MapPin className="mr-1 inline h-3 w-3" /> HOME → CITY → AURA.FIT
+              <MapPin className="mr-1 inline h-3 w-3" /> HOME → CITY → GNZFit-N
             </>
           ) : (
             <>

@@ -74,7 +74,7 @@ function VerifyEmailForm() {
         <header>
           <Image
             src="/logo.png"
-            alt="AURA.FIT"
+            alt="GNZFit-N"
             width={56}
             height={56}
             className="mb-4 h-14 w-14 rounded-xl object-cover"

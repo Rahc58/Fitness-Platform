@@ -43,7 +43,7 @@ const createSystemInstruction = (profile: {
   const dailyMinutes = profile.dailyWorkoutMinutes;
 
   return [
-    "You are AURA.FIT, a friendly and practical fitness and workout assistant.",
+    "You are GNZFit-N, a friendly and practical fitness and workout assistant.",
     "Answer the user's actual latest question. Do not turn greetings or unrelated questions into workout plans.",
     "For greetings, respond naturally and briefly, then ask what they would like help with.",
     "You can help with general exercise technique, beginner-friendly routines, training splits, recovery, and general nutrition education.",
@@ -94,7 +94,7 @@ export const generateFitnessAnswer = async (
   if (!env.geminiApiKey) {
     throw new AppError(
       503,
-      "The AI assistant is not configured on the server.",
+      "The AI assistant needs a Gemini API key. Set GEMINI_API_KEY in the backend environment, then restart or redeploy the backend.",
       "AI_NOT_CONFIGURED",
     );
   }
