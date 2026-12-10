@@ -21,7 +21,7 @@ export default function AiAssistantPage() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I’m your GNZFit-N assistant. I can help with workout routines, exercise technique, recovery, and general nutrition questions. What would you like help with?",
+      text: "Hi! I’m your GNZFit assistant. I can help with workout routines, exercise technique, recovery, and general nutrition questions. What would you like help with?",
     },
   ]);
   const [input, setInput] = useState("");
